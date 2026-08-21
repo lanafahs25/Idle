@@ -268,7 +268,6 @@ async function loadSubscriptionsFromDatabase() {
     cancelUrl: row.cancellation_url || null
   }));
 
-  saveSubs(subscriptions);
   render();
 }
 // The scan endpoint is the next backend feature after OAuth connection.
