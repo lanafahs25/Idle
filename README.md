@@ -35,3 +35,9 @@ Expected production URLs:
 Gmail OAuth is handled through Supabase Edge Functions. Google client secrets and token-encryption secrets must remain in Supabase Secrets and must never be committed to this repository.
 
 The frontend contains only the Supabase publishable key, which is designed for client-side use with Row Level Security.
+
+## Live Demo
+
+🔗 **Try Idle:** https://lanafahs25.github.io/Idle/
+
+> Idle is currently a prototype. Gmail integration is functional but undergoing Google OAuth verification.
