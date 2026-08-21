@@ -236,7 +236,41 @@ if (connectBtn) {
     }
   });
 }
+async function loadSubscriptionsFromDatabase() {
+  const { data: { session }, error: sessionError } =
+    await supabaseClient.auth.getSession();
 
+  if (sessionError || !session) {
+    window.location.replace('login.html');
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from('Subscriptions')
+    .select('*')
+    .eq('user_id', session.user.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Could not load subscriptions:', error);
+    throw new Error('Could not load subscriptions.');
+  }
+
+  subscriptions = (data || []).map(row => ({
+    id: String(row.id),
+    name: row.name,
+    cost: Number(row.monthly_cost || 0),
+    renewal: row.renewal_date,
+    source: row.source || 'Detected from Gmail',
+    status: row.status || 'active',
+    lastSeen: row.detected_from === 'gmail' ? 'Detected from Gmail' : 'Manual entry',
+    cancelType: row.cancellation_url ? 'link' : 'instructions',
+    cancelUrl: row.cancellation_url || null
+  }));
+
+  saveSubs(subscriptions);
+  render();
+}
 // The scan endpoint is the next backend feature after OAuth connection.
 if (scanBtn) {
   scanBtn.addEventListener('click', async () => {
