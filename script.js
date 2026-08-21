@@ -194,7 +194,7 @@ async function removeSubscription(id) {
   await loadSubscriptions();
 }
 
-// Gmail OAuth is the next stage. Do not simulate an inbox connection anymore.
+// Start the real Google OAuth flow through the Supabase Edge Function.
 if (connectBtn) {
   connectBtn.addEventListener('click', async () => {
     connectBtn.disabled = true;
@@ -223,25 +223,24 @@ if (connectBtn) {
 
       const result = await response.json();
 
-      if (!response.ok) {
+      if (!response.ok || !result.url) {
         throw new Error(result.error || 'Could not start Gmail connection.');
       }
 
       window.location.href = result.url;
-
     } catch (error) {
       console.error(error);
       alert(error.message || 'Could not connect Gmail.');
-
       connectBtn.disabled = false;
       connectBtn.textContent = 'CONNECT INBOX →';
     }
   });
 }
 
+// The scan endpoint is the next backend feature after OAuth connection.
 if (scanBtn) {
   scanBtn.addEventListener('click', () => {
-    alert('Real Gmail scanning will be added next.');
+    alert('Your Gmail connection is ready. The subscription scanner is the next backend step.');
   });
 }
 
@@ -322,7 +321,34 @@ if (modal) modal.addEventListener('click', e => {
   if (e.target === modal) closeModal();
 });
 
+
+function handleGmailCallbackResult() {
+  const params = new URLSearchParams(window.location.search);
+  const gmail = params.get('gmail');
+
+  if (gmail === 'connected') {
+    connected = true;
+    localStorage.setItem(CONNECTED_KEY, 'true');
+    renderConnection();
+
+    params.delete('gmail');
+    params.delete('reason');
+    const clean = `${window.location.pathname}${params.toString() ? `?${params}` : ''}`;
+    window.history.replaceState({}, '', clean);
+  } else if (gmail === 'error') {
+    const reason = params.get('reason') || 'Gmail connection failed.';
+    console.error('Gmail OAuth error:', reason);
+    alert(`Could not connect Gmail: ${reason}`);
+
+    params.delete('gmail');
+    params.delete('reason');
+    const clean = `${window.location.pathname}${params.toString() ? `?${params}` : ''}`;
+    window.history.replaceState({}, '', clean);
+  }
+}
+
 async function initDashboard() {
+  handleGmailCallbackResult();
   renderConnection();
   render();
 

@@ -1,15 +1,37 @@
 # Idle
 
-Idle is a subscription detection and cancellation-dashboard prototype.
+Idle is a subscription-management web app that helps users see recurring charges in one place and, when Gmail is connected, identify subscription-related billing messages.
 
-## Current prototype flow
+## Public pages
 
-- Email/password signup and login are implemented locally with `localStorage` for UI testing only.
-- The dashboard includes a simulated inbox connection and scan.
-- Clicking **Connect inbox** loads realistic sample detected subscriptions.
-- Users can review recurring spend, renewal dates, flagged subscriptions, and open direct cancellation pages where available.
-- Manual subscription entry remains available as a fallback.
+- `index.html` — public landing page
+- `privacy.html` — privacy policy
+- `terms.html` — terms of service
 
-## Important
+## App pages
 
-The current prototype does **not** access a real email inbox and is not production-safe authentication. Before public deployment with real users, replace local authentication with a real backend (for example Supabase Auth) and implement Gmail OAuth/API access securely.
+- `signup.html` — Supabase email/password signup
+- `login.html` — Supabase email/password login
+- `dashboard.html` — authenticated subscription dashboard
+
+## Frontend
+
+- `style.css` — shared styling
+- `auth.js` — Supabase authentication/session handling
+- `script.js` — subscription database UI and Gmail OAuth start flow
+
+## GitHub Pages
+
+Deploy from the `main` branch and `/ (root)`.
+
+Expected production URLs:
+
+- Homepage: `https://lanafahs25.github.io/Idle/`
+- Privacy policy: `https://lanafahs25.github.io/Idle/privacy.html`
+- Terms: `https://lanafahs25.github.io/Idle/terms.html`
+
+## Gmail OAuth
+
+Gmail OAuth is handled through Supabase Edge Functions. Google client secrets and token-encryption secrets must remain in Supabase Secrets and must never be committed to this repository.
+
+The frontend contains only the Supabase publishable key, which is designed for client-side use with Row Level Security.

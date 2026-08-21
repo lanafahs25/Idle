@@ -25,7 +25,7 @@ async function redirectIfAlreadySignedIn() {
   if (!onAuthPage) return;
 
   const { data: { session } } = await supabaseClient.auth.getSession();
-  if (session) window.location.replace('index.html');
+  if (session) window.location.replace('dashboard.html');
 }
 
 const signupForm = document.getElementById('signupForm');
@@ -55,7 +55,7 @@ if (signupForm) {
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/login.html`
+        emailRedirectTo: new URL('login.html', window.location.href).href
       }
     });
 
@@ -67,7 +67,7 @@ if (signupForm) {
     }
 
     if (data.session) {
-      window.location.href = 'index.html';
+      window.location.href = 'dashboard.html';
       return;
     }
 
@@ -97,7 +97,7 @@ if (loginForm) {
       return;
     }
 
-    window.location.href = 'index.html';
+    window.location.href = 'dashboard.html';
   });
 }
 
