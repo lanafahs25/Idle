@@ -239,8 +239,57 @@ if (connectBtn) {
 
 // The scan endpoint is the next backend feature after OAuth connection.
 if (scanBtn) {
-  scanBtn.addEventListener('click', () => {
-    alert('Your Gmail connection is ready. The subscription scanner is the next backend step.');
+  scanBtn.addEventListener('click', async () => {
+    scanBtn.disabled = true;
+    scanBtn.textContent = 'SCANNING…';
+
+    try {
+      const { data: { session }, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+      if (sessionError || !session) {
+        window.location.replace('login.html');
+        return;
+      }
+
+      const response = await fetch(
+        'https://hcfmhaonpqpwkfxmkwkm.supabase.co/functions/v1/gmail-scan',
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${session.access_token}`,
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Content-Type': 'application/json'
+          }
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Gmail scan failed.');
+      }
+
+      console.log('Gmail scan result:', result);
+
+      await loadSubscriptionsFromDatabase();
+
+      lastScan.textContent = 'LAST SCAN: JUST NOW';
+
+      alert(
+        `Scan complete. Idle found ${result.found} possible subscription${result.found === 1 ? '' : 's'} from Gmail.`
+      );
+
+    } catch (error) {
+      console.error('Gmail scan error:', error);
+
+      alert(
+        error.message || 'Something went wrong while scanning Gmail.'
+      );
+    } finally {
+      scanBtn.disabled = false;
+      scanBtn.textContent = 'SCAN AGAIN';
+    }
   });
 }
 
