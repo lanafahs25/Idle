@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idle — Subscription Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body">
+
+<header class="app-topbar">
+  <a class="app-logo" href="#">Idle<span>.</span></a>
+  <nav class="topbar-actions">
+    <span id="accountEmail" class="account-email"></span>
+    <button id="logoutBtn" class="text-button">LOG OUT</button>
+  </nav>
+</header>
+
+<main class="dashboard-shell">
+  <section class="dashboard-intro">
+    <div>
+      <p class="dashboard-kicker">SUBSCRIPTION CONTROL</p>
+      <h1>Know what keeps<br>charging you.</h1>
+    </div>
+    <div class="intro-copy">
+      <p>Idle finds recurring charges in your inbox, gathers them in one place, and gets you to the right cancellation page without the scavenger hunt.</p>
+    </div>
+  </section>
+
+  <section class="connection-panel" id="connectionPanel">
+    <div class="connection-copy">
+      <div class="connection-status" id="connectionStatus"><span class="status-dot"></span><span>INBOX NOT CONNECTED</span></div>
+      <h2>Let Idle do the digging.</h2>
+      <p>Connect your email so Idle can look for receipts, renewal notices, trial confirmations, and recurring billing messages.</p>
+      <p class="privacy-note">Prototype mode: this demo uses sample data and does not access your real inbox.</p>
+    </div>
+    <div class="connection-actions">
+      <button id="connectInboxBtn" class="primary-action">CONNECT INBOX →</button>
+      <button id="scanAgainBtn" class="secondary-action hidden">SCAN AGAIN</button>
+      <span id="lastScan" class="last-scan"></span>
+    </div>
+  </section>
+
+  <section class="dashboard-summary" aria-label="Subscription summary">
+    <div class="summary-block">
+      <span class="summary-label">FOUND</span>
+      <strong id="subscriptionCount">0</strong>
+      <span>subscriptions</span>
+    </div>
+    <div class="summary-block">
+      <span class="summary-label">MONTHLY</span>
+      <strong id="monthlyTotal">$0.00</strong>
+      <span>recurring spend</span>
+    </div>
+    <div class="summary-block">
+      <span class="summary-label">YEARLY</span>
+      <strong id="yearlyTotal">$0.00</strong>
+      <span>if nothing changes</span>
+    </div>
+    <div class="summary-block attention">
+      <span class="summary-label">REVIEW</span>
+      <strong id="reviewTotal">$0.00</strong>
+      <span>potential annual waste</span>
+    </div>
+  </section>
+
+  <section class="subscriptions-section">
+    <div class="section-toolbar">
+      <div>
+        <p class="dashboard-kicker">YOUR SUBSCRIPTIONS</p>
+        <h2>Recurring charges</h2>
+      </div>
+      <div class="toolbar-actions">
+        <button id="showManualBtn" class="secondary-action">+ ADD MANUALLY</button>
+      </div>
+    </div>
+
+    <form id="manualForm" class="manual-form hidden">
+      <div class="manual-field"><label for="manualName">SUBSCRIPTION</label><input id="manualName" type="text" placeholder="e.g. Notion" required></div>
+      <div class="manual-field"><label for="manualCost">MONTHLY COST</label><input id="manualCost" type="number" min="0" step="0.01" placeholder="10.00" required></div>
+      <div class="manual-field"><label for="manualRenewal">NEXT RENEWAL</label><input id="manualRenewal" type="date" required></div>
+      <button type="submit" class="primary-action compact">ADD</button>
+    </form>
+
+    <div id="emptySubscriptions" class="empty-dashboard">
+      <p>Nothing detected yet.</p>
+      <span>Connect your inbox to populate this dashboard automatically.</span>
+    </div>
+
+    <div id="subscriptionList" class="subscription-list"></div>
+  </section>
+</main>
+
+<div id="cancelModal" class="modal-backdrop">
+  <div class="cancel-modal">
+    <button id="cancelModalClose" class="modal-close" aria-label="Close">×</button>
+    <p class="dashboard-kicker">CANCELLATION ROUTE</p>
+    <h2 id="cancelTitle">Cancel subscription</h2>
+    <p id="cancelCopy"></p>
+    <div id="cancelModalActions" class="modal-actions"></div>
+  </div>
+</div>
+
+<footer class="app-footer">
+  <span>IDLE / YOUR RECURRING CHARGES, MADE VISIBLE.</span>
+  <span>PROTOTYPE</span>
+</footer>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
+</body>
+</html>

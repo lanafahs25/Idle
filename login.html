@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Idle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ============ AUTH ============ */
+.auth-page{
+  min-height:100vh;
+  margin:0;
+  background:var(--forest);
+  color:var(--paper);
+  padding:0;
+  overflow-x:hidden;
+}
+.auth-shell{
+  width:100%;
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:44% 56%;
+  grid-template-rows:auto 1fr auto;
+  position:relative;
+  border:0;
+  background:none;
+}
+.auth-brand{
+  grid-column:1;
+  grid-row:1;
+  align-self:start;
+  font-family:var(--sans);
+  font-size:clamp(64px,7vw,108px);
+  font-weight:700;
+  line-height:.9;
+  letter-spacing:-.06em;
+  text-decoration:none;
+  padding:58px clamp(36px,5vw,78px);
+  color:var(--paper);
+  z-index:2;
+}
+.auth-brand span{color:var(--red)}
+.auth-card{
+  grid-column:2;
+  grid-row:1/4;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:76px clamp(64px,8vw,150px);
+  background:var(--paper);
+  color:var(--ink);
+}
+.auth-card>*{width:min(100%,560px)}
+.auth-kicker{font-size:10px;letter-spacing:.15em;color:var(--muted);margin:0 0 24px}
+.auth-card h1{font-family:var(--sans);font-size:clamp(48px,4.6vw,68px);font-weight:600;line-height:1;letter-spacing:-.045em;margin:0 0 22px}
+.auth-intro{font-size:11px;line-height:1.8;color:var(--muted);max-width:500px;margin:0 0 48px}
+.auth-form{display:flex;flex-direction:column}
+.auth-form label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+.auth-form input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0 14px;margin:0 0 30px;font-family:var(--mono);font-size:13px;color:var(--ink);outline:none}
+.auth-form input:focus{border-bottom-color:var(--ink)}
+.auth-form input::placeholder{color:#9c9687}
+.auth-error{min-height:18px;margin:-10px 0 14px;color:var(--red);font-size:10px;line-height:1.5}
+.auth-submit{align-self:flex-start;background:var(--ink);color:var(--paper);border:0;padding:15px 20px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;cursor:pointer}
+.auth-submit:hover{background:var(--forest)}
+.auth-switch{font-size:10px;color:var(--muted);margin:30px 0 0}
+.auth-switch a{color:var(--ink);text-underline-offset:3px}
+.auth-foot{
+  grid-column:1;
+  grid-row:3;
+  align-self:end;
+  padding:0 clamp(36px,5vw,78px) 46px;
+  margin:0;
+  font-size:9px;
+  letter-spacing:.12em;
+  color:#b8c0b6;
+}
+.footer-actions{display:flex;gap:24px;align-items:center}
+.footer-logout{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0;cursor:pointer}
+.footer-logout:hover,.footer-inner a:hover{color:var(--paper)}
+@media(max-width:900px){
+  .auth-shell{grid-template-columns:40% 60%}
+  .auth-brand{padding:46px 34px;font-size:clamp(62px,9vw,92px)}
+  .auth-card{padding:64px 48px}
+  .auth-foot{padding:0 34px 36px}
+}
+@media(max-width:700px){
+  .auth-shell{display:block;min-height:100vh;background:var(--paper)}
+  .auth-brand{
+    display:block;
+    background:var(--forest);
+    padding:34px 24px 50px;
+    font-size:62px;
+  }
+  .auth-card{
+    min-height:auto;
+    padding:48px 24px 64px;
+    justify-content:flex-start;
+  }
+  .auth-card>*{width:100%}
+  .auth-card h1{font-size:48px;max-width:420px}
+  .auth-intro{margin-bottom:38px}
+  .auth-foot{display:none}
+  .footer-actions{gap:16px}
+}
+
+</style>
+</head>
+<body class="auth-page">
+<main class="auth-shell">
+  <a class="auth-brand" href="login.html">Idle<span>.</span></a>
+  <section class="auth-card">
+    <p class="auth-kicker">WELCOME BACK</p>
+    <h1>Open your ledger.</h1>
+    <p class="auth-intro">Pick up where you left off and see what is still quietly billing you.</p>
+
+    <form id="loginForm" class="auth-form">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" autocomplete="email" placeholder="you@example.com" required>
+
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Your password" required>
+
+      <p class="auth-error" id="authError" aria-live="polite"></p>
+      <button type="submit" class="auth-submit">LOG IN →</button>
+    </form>
+
+    <p class="auth-switch">New to Idle? <a href="signup.html">Create an account</a></p>
+  </section>
+  <p class="auth-foot">SMALL CHARGES. CLEARER DECISIONS.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
+</body>
+</html>
